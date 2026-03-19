@@ -1,0 +1,20 @@
+<div class="container auth-container">
+  <section class="card auth-card">
+    <h1 class="page-title">Prijava korisnika</h1>
+    <p class="page-subtitle">Prijavite se da biste rezervisali igračke i pristupili korpi.</p>
+
+    <div class="message" [class.success-message]="success">{{ message }}</div>
+
+    <div class="field">
+      <label>Korisničko ime</label>
+      <input [(ngModel)]="username" type="text" placeholder="Unesite korisničko ime">
+    </div>
+
+    <div class="field">
+      <label>Lozinka</label>
+      <input [(ngModel)]="password" type="password" placeholder="Unesite lozinku">
+    </div>
+
+    <button class="btn btn-primary" (click)="login()">Prijavi se</button>
+  </section>
+</div>

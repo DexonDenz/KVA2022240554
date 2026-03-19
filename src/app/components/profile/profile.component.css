@@ -1,0 +1,12 @@
+.profile-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.success-message {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}

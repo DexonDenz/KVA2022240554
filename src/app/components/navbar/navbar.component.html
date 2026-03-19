@@ -1,0 +1,16 @@
+<header class="navbar-wrap">
+  <div class="container navbar">
+    <a routerLink="/" class="brand">ToyStore</a>
+
+    <nav class="nav-links">
+      <a routerLink="/">Početna</a>
+      <a routerLink="/cart">Korpa ({{ getCartCount() }})</a>
+      <a *ngIf="isLoggedIn()" routerLink="/profile">Profil</a>
+      <a *ngIf="!isLoggedIn()" routerLink="/login">Prijava</a>
+      <a *ngIf="!isLoggedIn()" routerLink="/register">Registracija</a>
+      <button *ngIf="isLoggedIn()" class="btn btn-secondary small-btn" (click)="logout()">
+        Odjava ({{ getUsername() }})
+      </button>
+    </nav>
+  </div>
+</header>

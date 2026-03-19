@@ -1,0 +1,27 @@
+.filters {
+  padding: 20px;
+}
+
+.filters-header {
+  margin-bottom: 16px;
+}
+
+.filters-header h2,
+.filters-header p {
+  margin: 0;
+}
+
+.filters-header p {
+  margin-top: 8px;
+  color: #64748b;
+}
+
+.field-span {
+  grid-column: 1 / -1;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}

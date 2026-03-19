@@ -1,0 +1,58 @@
+<div class="container" *ngIf="toy; else missingToy">
+  <section class="card details-layout">
+    <img [src]="toy.imageUrl" [alt]="toy.name" class="details-image">
+
+    <div class="details-content">
+      <div class="details-head">
+        <div>
+          <h1 class="page-title">{{ toy.name }}</h1>
+          <p class="page-subtitle">{{ toy.description }}</p>
+        </div>
+        <span class="status-pill" [ngClass]="'status-' + toy.status">{{ toy.status }}</span>
+      </div>
+
+      <div class="details-grid">
+        <div><strong>Tip:</strong> {{ toy.type }}</div>
+        <div><strong>Uzrast:</strong> {{ toy.ageRange }}</div>
+        <div><strong>Ciljna grupa:</strong> {{ toy.targetGroup }}</div>
+        <div><strong>Datum proizvodnje:</strong> {{ toy.productionDate }}</div>
+        <div><strong>Cena:</strong> {{ toy.price }} RSD</div>
+      </div>
+
+      <app-rating [value]="toy.rating"></app-rating>
+
+      <div class="actions-row">
+        <button class="btn btn-primary" (click)="reserveToy()">Rezerviši igračku</button>
+        <a routerLink="/" class="btn btn-secondary">Nazad na katalog</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reviews-card">
+    <h2>Recenzije korisnika</h2>
+
+    <div class="review-list" *ngIf="toy.reviews.length; else noReviews">
+      <article class="review-item" *ngFor="let review of toy.reviews">
+        <div class="review-head">
+          <strong>{{ review.authorName }}</strong>
+          <span>{{ review.createdAt }}</span>
+        </div>
+        <div class="review-stars">Ocena: {{ review.stars }}/5</div>
+        <p>{{ review.comment }}</p>
+      </article>
+    </div>
+
+    <ng-template #noReviews>
+      <p>Trenutno nema recenzija za ovu igračku.</p>
+    </ng-template>
+  </section>
+</div>
+
+<ng-template #missingToy>
+  <div class="container">
+    <section class="card missing-card">
+      <h2>Igračka nije pronađena.</h2>
+      <a routerLink="/" class="btn btn-primary">Nazad na početnu</a>
+    </section>
+  </div>
+</ng-template>

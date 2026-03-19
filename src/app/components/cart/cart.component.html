@@ -1,0 +1,71 @@
+<div class="container page-block">
+  <div class="page-head">
+    <h1 class="page-title">Korpa rezervacija</h1>
+    <p class="page-subtitle">Pregled rezervisanih igračaka i upravljanje statusom.</p>
+  </div>
+
+  <section class="card cart-card" *ngIf="items.length; else emptyCart">
+    <div class="cart-table">
+      <div class="cart-row cart-head-row">
+        <span>Igračka</span>
+        <span>Količina</span>
+        <span>Status</span>
+        <span>Ocena</span>
+        <span>Cena</span>
+        <span>Akcije</span>
+      </div>
+
+      <div class="cart-row" *ngFor="let item of items">
+        <div class="toy-col">
+          <strong>{{ item.toy.name }}</strong>
+          <small>{{ item.toy.type }} · uzrast {{ item.toy.ageRange }}</small>
+        </div>
+
+        <div>
+          <input type="number" min="1" [value]="item.quantity" [disabled]="!canEdit(item)" (change)="updateQuantity(item.id, $event)">
+        </div>
+
+        <div>
+          <select [value]="item.toy.status" (change)="setStatus(item.id, $event)" [disabled]="!canEdit(item)">
+            <option value="rezervisano">rezervisano</option>
+            <option value="pristiglo">pristiglo</option>
+            <option value="otkazano">otkazano</option>
+          </select>
+        </div>
+
+        <div>
+          <select [value]="item.userRating ?? 0" [disabled]="!canRate(item)" (change)="rateItem(item, $event)">
+            <option value="0">Bez ocene</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <div>{{ item.toy.price * item.quantity }} RSD</div>
+
+        <div>
+          <button class="btn btn-danger" [disabled]="!canDelete(item)" (click)="removeItem(item.id)">Obriši</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <strong>Ukupna cena:</strong>
+      <span>{{ totalPrice() }} RSD</span>
+    </div>
+
+    <div class="cart-note">
+      <p><strong>Pravila:</strong> menjanje količine i statusa omogućeno je za stavke u statusu <em>rezervisano</em>, brisanje i ocenjivanje za stavke u statusu <em>pristiglo</em>.</p>
+    </div>
+  </section>
+
+  <ng-template #emptyCart>
+    <section class="card empty-card">
+      <p>Korpa je trenutno prazna.</p>
+      <a routerLink="/" class="btn btn-primary">Nazad na katalog</a>
+    </section>
+  </ng-template>
+</div>

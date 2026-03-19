@@ -1,0 +1,52 @@
+<div class="container">
+  <section class="card profile-card" *ngIf="user; else noUser">
+    <h1 class="page-title">Lični profil</h1>
+    <p class="page-subtitle">Pregled i izmena ličnih podataka korisnika.</p>
+
+    <div *ngIf="message" class="message success-message">{{ message }}</div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Ime</label>
+        <input [(ngModel)]="user.firstName" type="text">
+      </div>
+      <div class="field">
+        <label>Prezime</label>
+        <input [(ngModel)]="user.lastName" type="text">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input [(ngModel)]="user.email" type="email">
+      </div>
+      <div class="field">
+        <label>Telefon</label>
+        <input [(ngModel)]="user.phone" type="text">
+      </div>
+      <div class="field field-span">
+        <label>Adresa</label>
+        <input [(ngModel)]="user.address" type="text">
+      </div>
+      <div class="field field-span">
+        <label>Omiljene vrste igračaka</label>
+        <input [(ngModel)]="favoriteTypesText" type="text">
+      </div>
+      <div class="field">
+        <label>Korisničko ime</label>
+        <input [(ngModel)]="user.username" type="text">
+      </div>
+      <div class="field">
+        <label>Lozinka</label>
+        <input [(ngModel)]="user.password" type="password">
+      </div>
+    </div>
+
+    <button class="btn btn-primary" (click)="save()">Sačuvaj izmene</button>
+  </section>
+
+  <ng-template #noUser>
+    <section class="card profile-card">
+      <p>Niste prijavljeni. Prijavite se da biste videli profil.</p>
+      <a routerLink="/login" class="btn btn-primary">Idi na prijavu</a>
+    </section>
+  </ng-template>
+</div>

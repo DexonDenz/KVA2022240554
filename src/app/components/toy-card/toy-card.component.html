@@ -1,0 +1,25 @@
+<article class="card toy-card">
+  <img [src]="toy.imageUrl" [alt]="toy.name" class="toy-image">
+  <div class="toy-content">
+    <div class="toy-top">
+      <h3>{{ toy.name }}</h3>
+      <span class="status-pill" [ngClass]="'status-' + toy.status">{{ toy.status }}</span>
+    </div>
+
+    <p class="toy-description">{{ toy.description }}</p>
+
+    <div class="meta-grid">
+      <span><strong>Tip:</strong> {{ toy.type }}</span>
+      <span><strong>Uzrast:</strong> {{ toy.ageRange }}</span>
+      <span><strong>Grupa:</strong> {{ toy.targetGroup }}</span>
+      <span><strong>Cena:</strong> {{ toy.price }} RSD</span>
+    </div>
+
+    <app-rating [value]="toy.rating"></app-rating>
+
+    <div class="actions">
+      <a class="btn btn-secondary" [routerLink]="['/toy', toy.id]">Detalji</a>
+      <button class="btn btn-primary" (click)="reserveToy()">Rezerviši</button>
+    </div>
+  </div>
+</article>

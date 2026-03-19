@@ -1,0 +1,71 @@
+<section class="card filters">
+  <div class="filters-header">
+    <h2>Pretraga igračaka</h2>
+    <p>Pretraga po nazivu, opisu, tipu, uzrastu, grupi, datumu, ceni i recenzijama.</p>
+  </div>
+
+  <div class="form-grid">
+    <div class="field">
+      <label>Naziv</label>
+      <input [(ngModel)]="criteria.name" type="text" placeholder="Unesite naziv">
+    </div>
+
+    <div class="field">
+      <label>Opis</label>
+      <input [(ngModel)]="criteria.description" type="text" placeholder="Unesite deo opisa">
+    </div>
+
+    <div class="field">
+      <label>Tip</label>
+      <select [(ngModel)]="criteria.type">
+        <option value="">Svi tipovi</option>
+        <option value="slagalica">Slagalica</option>
+        <option value="slikovnica">Slikovnica</option>
+        <option value="figura">Figura</option>
+        <option value="karakter">Karakter</option>
+        <option value="vozilo">Vozilo</option>
+        <option value="edukativna">Edukativna</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Uzrast</label>
+      <input [(ngModel)]="criteria.ageRange" type="text" placeholder="Npr. 3-5">
+    </div>
+
+    <div class="field">
+      <label>Ciljna grupa</label>
+      <select [(ngModel)]="criteria.targetGroup">
+        <option value="">Sve grupe</option>
+        <option value="devojčica">Devojčica</option>
+        <option value="dečak">Dečak</option>
+        <option value="svi">Svi</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Datum proizvodnje</label>
+      <input [(ngModel)]="criteria.productionDate" type="date">
+    </div>
+
+    <div class="field">
+      <label>Min cena</label>
+      <input [(ngModel)]="criteria.minPrice" type="number" placeholder="0">
+    </div>
+
+    <div class="field">
+      <label>Max cena</label>
+      <input [(ngModel)]="criteria.maxPrice" type="number" placeholder="5000">
+    </div>
+
+    <div class="field field-span">
+      <label>Tekst recenzije</label>
+      <input [(ngModel)]="criteria.reviewText" type="text" placeholder="Pretraga po komentarima korisnika">
+    </div>
+  </div>
+
+  <div class="filter-actions">
+    <button class="btn btn-primary" (click)="submitSearch()">Pretraži</button>
+    <button class="btn btn-secondary" (click)="reset()">Resetuj</button>
+  </div>
+</section>

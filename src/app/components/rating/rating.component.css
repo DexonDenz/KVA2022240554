@@ -1,0 +1,15 @@
+.rating-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stars {
+  color: #f59e0b;
+  letter-spacing: 1px;
+}
+
+.rating-number {
+  color: #475569;
+  font-weight: 600;
+}

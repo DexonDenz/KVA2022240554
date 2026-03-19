@@ -1,0 +1,26 @@
+<div class="container page-space">
+  <section class="hero card">
+    <div>
+      <h1 class="page-title">Digitalna prodavnica igračaka</h1>
+      <p class="page-subtitle">Pretraga, pregled i rezervacija igračaka za decu.</p>
+    </div>
+  </section>
+
+  <div *ngIf="notificationMessage" class="message-row">
+    <div class="message">{{ notificationMessage }}</div>
+    <button class="btn btn-secondary" (click)="clearMessage()">Zatvori</button>
+  </div>
+
+  <app-search-filters (searchChange)="onSearch($event)"></app-search-filters>
+
+  <section>
+    <div class="section-head">
+      <h2>Raspoložive igračke</h2>
+      <span>{{ toys.length }} proizvoda</span>
+    </div>
+
+    <div class="toy-grid">
+      <app-toy-card *ngFor="let toy of toys" [toy]="toy"></app-toy-card>
+    </div>
+  </section>
+</div>
